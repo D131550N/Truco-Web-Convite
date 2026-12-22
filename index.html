@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<!--
+  O CONVITE DO TRUCO SC, numa página só: ?sala=ABCD&senha=… (ou ?id=ABCD).
+  No Android, abre o app ou, sem ele, o jogo no navegador. No iPhone e no computador, vai direto para a mesa.
+-->
+<title>Te chamaram para o truco!</title>
+<meta name="robots" content="noindex">
+<meta name="description" content="Tem uma cadeira te esperando na mesa do Truco SC. Toca para entrar.">
+<meta name="theme-color" content="#D32027">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:site_name" content="Truco SC">
+<meta property="og:title" content="Te chamaram para o truco!">
+<meta property="og:description" content="Tem uma cadeira te esperando na mesa do Truco SC. Vais encarar ou vais chorar?">
+<meta property="og:image" content="https://truco.dieitech.com.br/img/compartilhar.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="icone-192.png" sizes="192x192" type="image/png">
+<style>
+@font-face { font-family: "Lilita One"; font-display: swap; src: url(lilita-one-latin.woff2) format("woff2"); }
+*, ::before, ::after { box-sizing: border-box; }
+html { background: #0C4A26; -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+body { position: relative; display: grid; place-items: center; min-height: 100vh; min-height: 100svh; margin: 0; overflow-x: hidden; padding: 24px 18px 40px; background: radial-gradient(ellipse 90% 60% at 50% 60%, #1B8743, #0C4A26 80%); color: #2A1710; font: 600 17px/1.55 Nunito, system-ui, sans-serif; -webkit-font-smoothing: antialiased; }
+.pano { position: absolute; top: 0; left: 0; width: 200%; height: 52%; animation: vento 16s linear infinite; }
+@keyframes vento { to { transform: translateX(-50%); } }
+main { position: relative; width: min(440px, 100%); padding: 20px 24px 34px; border: 3px solid #6B3F22; border-radius: 24px; background: linear-gradient(#FFFBF2, #FBEBCB); box-shadow: 0 16px 40px #0008; text-align: center; }
+img { display: block; width: 250px; max-width: 100%; height: auto; margin: 0 auto; }
+h1 { margin: 10px 0 0; color: #8F0E17; font: 400 34px/1.08 "Lilita One", "Arial Black", sans-serif; text-wrap: balance; }
+p { margin: 12px 0 0; text-wrap: pretty; }
+[hidden] { display: none !important; }
+#sala { font: 400 27px/1.2 "Lilita One", "Arial Black", sans-serif; letter-spacing: .04em; }
+.botao { display: block; margin-top: 18px; padding: 13px 24px 14px; border-radius: 15px; background: linear-gradient(#FFFDF8, #F4EAD6); box-shadow: 0 6px 0 #C6AE86, 0 9px 0 #0004; color: #2A1710; font: 400 21px/1.12 "Lilita One", "Arial Black", sans-serif; text-decoration: none; touch-action: manipulation; }
+.botao:active { transform: translateY(5px); box-shadow: 0 1px 0 #C6AE86, 0 3px 0 #0004; }
+#entrar { padding-block: 16px 18px; background: linear-gradient(#EE3A42, #D32027); box-shadow: 0 6px 0 #8F0E17, 0 9px 0 #0004; color: #FFF; font-size: clamp(21px, 6.9vw, 27px); text-shadow: 0 2px 1.5px #0007; }
+#entrar:active { box-shadow: 0 1px 0 #8F0E17, 0 3px 0 #0004; }
+:focus-visible { outline: 3px solid #F6B92D; outline-offset: 3px; }
+@media (prefers-reduced-motion: reduce) { .pano { animation: none; } }
+</style>
+<script>
+  var SITE = 'https://truco.dieitech.com.br';
+  (function () {
+    var q = new URLSearchParams(location.search);
+    var sala = (location.pathname.match(/\/sala\/([^/]+)\/?$/) || [])[1] || q.get('sala') || q.get('id') || '';
+    sala = /^[A-Za-z0-9]{4,8}$/.test(sala) ? sala.toUpperCase() : '';
+    var senha = q.get('senha') || '';
+    var jogo = SITE + '/jogar/' + (sala ? '?sala=' + sala + (senha ? '&senha=' + encodeURIComponent(senha) : '') : '');
+    var ua = navigator.userAgent;
+    // dentro do Instagram, do Facebook e de outros apps o navegador embutido não abre o app
+    var embutido = /; wv\)|FBAN|FBAV|Instagram/.test(ua);
+    var android = /Android/i.test(ua) && !embutido;
+    window.convite = {
+      sala: sala,
+      jogo: jogo,
+      app: android && sala
+        ? 'intent://sala?id=' + sala + (senha ? '&senha=' + encodeURIComponent(senha) : '')
+          + '#Intent;scheme=trucosc;package=br.com.dieitech.trucosc;S.browser_fallback_url=' + encodeURIComponent(jogo) + ';end'
+        : ''
+    };
+    if (sala && !window.convite.app) location.replace(jogo);
+  })();
+</script>
+</head>
+<body>
+<svg class="pano" viewBox="0 0 2880 420" preserveAspectRatio="none" aria-hidden="true">
+  <path fill="#0003" d="M0 0V398C240 368 480 368 720 398S1200 428 1440 398S1920 368 2160 398S2640 428 2880 398V0Z"/>
+  <path fill="#B9141D" d="M0 0V384C240 354 480 354 720 384S1200 414 1440 384S1920 354 2160 384S2640 414 2880 384V0Z"/>
+  <path fill="#FFFBF3" d="M0 0V256C240 228 480 228 720 256S1200 284 1440 256S1920 228 2160 256S2640 284 2880 256V0Z"/>
+  <path fill="#D32027" d="M0 0V128C240 104 480 104 720 128S1200 152 1440 128S1920 104 2160 128S2640 152 2880 128V0Z"/>
+</svg>
+<main>
+  <img src="logo.webp" width="1000" height="760" alt="Truco SC">
+  <h1 id="titulo">Te chamaram para o truco!</h1>
+  <p id="texto">Tem uma cadeira te esperando na mesa. Vais encarar ou vais chorar?</p>
+  <p id="sala" hidden></p>
+  <a class="botao" id="entrar" href="https://truco.dieitech.com.br/jogar/">ENTRAR NA MESA</a>
+  <a class="botao" id="navegador" href="https://truco.dieitech.com.br/jogar/" hidden>Jogar no navegador</a>
+</main>
+<script>
+  (function () {
+    var c = window.convite;
+    var por = function (id) { return document.getElementById(id); };
+    por('entrar').href = c.app || c.jogo;
+    if (c.app) {
+      por('navegador').href = c.jogo;
+      por('navegador').hidden = false;
+    }
+    if (c.sala) {
+      por('sala').textContent = 'Sala ' + c.sala;
+      por('sala').hidden = false;
+    } else {
+      por('titulo').textContent = 'Bora um truco?';
+      por('texto').textContent = 'Este convite veio sem o código da sala. Abre o jogo e procura a mesa na lista, ou pede o link de novo.';
+      por('entrar').textContent = 'ABRIR O JOGO';
+    }
+  })();
+</script>
+</body>
+</html>
